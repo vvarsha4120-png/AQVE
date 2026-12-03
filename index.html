@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AQVÈ — Beyond the Ordinary.</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--ink:#f6f4ef;--mut:#a1a1ab;--pk:#ff5fa8;--ice:#bfe6ff;--line:#2b2b32;--hd:'Unbounded','Arial Black',sans-serif;--bd:'Space Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--bd);overflow-x:hidden}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+h1,h2,h3{font-family:var(--hd);line-height:1.05;font-weight:800}
+h1{font-size:clamp(2.4rem,7vw,5.6rem)}h2{font-size:clamp(1.7rem,4vw,3rem)}h3{font-size:1.05rem}
+.wrap{max-width:1240px;margin:auto;padding:0 20px}
+section{padding:72px 0}
+.sub{color:var(--mut);max-width:56ch}
+/* logo crops from uploaded image */
+.mark{display:block;height:auto;mix-blend-mode:screen}
+nav{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:92px}
+nav .mark{height:84px;width:auto}
+.links{display:flex;gap:6px;align-items:center}
+.links a{text-decoration:none;padding:8px 14px;border-radius:99px;font-weight:500;transition:.2s}
+.links a:hover{background:#1b1b20}
+.links a.on{background:var(--ink);color:#000}
+.cnt{background:var(--pk);color:#000;border-radius:99px;font-size:.75rem;font-weight:700;padding:1px 7px;margin-left:4px}
+#burger{display:none;background:none;border:2px solid var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
+.btn{display:inline-block;border:3px solid var(--ink);background:var(--ink);color:#000;font-weight:700;padding:12px 24px;border-radius:99px;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--pk)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.sm{padding:7px 14px;font-size:.85rem;border-width:2px}
+.btn.pk{background:var(--pk);border-color:var(--pk)}
+/* hero */
+.hero{min-height:calc(100vh - 92px);display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;padding:40px 0}
+.hero .mark{width:100%;max-width:520px;margin:auto;animation:pop 1s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.7) rotate(-8deg)}}
+.hero h1{margin:14px 0 18px}.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.tag{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:3px 14px;font-size:.85rem}
+.marq{overflow:hidden;border-block:3px solid var(--ink);background:var(--pk);color:#000;padding:10px 0;white-space:nowrap}
+.marq div{display:inline-block;font:800 1.1rem var(--hd);animation:mq 24s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:30px}
+/* product cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.card .im{position:relative;border:3px solid var(--ink);border-radius:28px 28px 28px 6px;padding:18px;cursor:pointer;overflow:hidden;transition:transform .25s,border-radius .25s}
+.card .im:hover{transform:rotate(-1.5deg) scale(1.02);border-radius:6px 28px 28px 28px}
+.card .im svg{width:100%;display:block;transition:transform .3s}.card .im:hover svg{transform:scale(1.08)}
+.badge{position:absolute;top:12px;left:12px;background:#000;color:#fff;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px}
+.card .meta{display:flex;justify-content:space-between;margin:12px 4px 6px}
+.card small{color:var(--mut)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.col{border:3px solid var(--ink);border-radius:28px;padding:30px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;transition:.25s}
+.col:hover{background:var(--ink);color:#000;transform:translateY(-6px)}
+.col h2{font-size:2.6rem}
+.promo{background:var(--ice);color:#000;border-radius:36px;padding:48px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.promo .btn{background:#000;color:#fff;border-color:#000}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.rev{border:2px solid var(--line);border-radius:22px;padding:24px}
+.insta{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.insta a{border-radius:18px;overflow:hidden;padding:8px;display:block;transition:transform .25s}.insta a:hover{transform:rotate(3deg) scale(1.05)}
+.insta svg{width:100%;display:block}
+/* forms */
+.f{display:grid;gap:12px}
+.f input,.f select,.f textarea{background:#0f0f12;border:2px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--ice)}
+.err{color:#ff8a8a;font-size:.85rem;min-height:1.1em}.ok{color:#8affb8}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filters select{background:#0f0f12;border:2px solid var(--line);border-radius:99px;padding:9px 14px}
+/* modal */
+#mod{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;place-items:center;z-index:50;padding:16px}
+#mod.open{display:grid}
+.box{background:#0d0d10;border:3px solid var(--ink);border-radius:28px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:26px;animation:pop .35s both;position:relative}
+.box.q{grid-template-columns:1fr;max-width:480px}
+.x{position:absolute;right:14px;top:10px;background:none;border:0;font-size:1.8rem;cursor:pointer}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0}dt{color:var(--mut)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,90px);background:var(--ink);color:#000;font-weight:700;padding:12px 22px;border-radius:99px;transition:.3s;z-index:60}
+#toast.show{transform:translate(-50%,0)}
+/* quiz */
+.qwrap{max-width:760px;margin:auto}
+.bar{display:flex;gap:6px;margin:22px 0}
+.bar button{flex:1;height:10px;border-radius:9px;border:0;background:var(--line);cursor:pointer}
+.bar button.d{background:var(--pk)}.bar button.c{background:var(--ice)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:24px 0}
+.opt{border:3px solid var(--line);background:none;border-radius:20px;padding:16px;text-align:left;cursor:pointer;transition:.2s;font-weight:500}
+.opt:hover{border-color:var(--ink)}.opt.sel{background:var(--ink);color:#000;border-color:var(--ink)}
+.why{margin:10px 0 14px 18px;color:var(--mut);font-size:.9rem}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}.faq summary{cursor:pointer;font-weight:700}
+table{width:100%;border-collapse:collapse}td,th{padding:12px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.qb button{background:none;border:2px solid var(--ink);border-radius:8px;width:28px;height:28px;cursor:pointer}
+.sum{display:grid;grid-template-columns:1.5fr 1fr;gap:36px}
+footer{border-top:1px solid var(--line);padding:50px 0 30px;margin-top:40px}
+footer .g{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:30px}footer a{display:block;color:var(--mut);text-decoration:none;padding:2px 0}footer a:hover{color:var(--ink)}
+@media(max-width:860px){
+#burger{display:block}.links{display:none;position:absolute;top:92px;left:0;right:0;background:#050505;flex-direction:column;align-items:stretch;padding:12px 20px;border-bottom:1px solid var(--line)}.links.open{display:flex}
+.hero,.two,.promo,.sum,.box,footer .g{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.insta{grid-template-columns:repeat(3,1fr)}.promo{padding:28px}section{padding:48px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a href="#/home" aria-label="AQVÈ home" id="brand"></a>
+<button id="burger" onclick="document.querySelector('.links').classList.toggle('open')" aria-label="Menu">Menu</button>
+<div class="links">
+<a href="#/home" data-r="home">Home</a><a href="#/shop" data-r="shop">Shop</a><a href="#/fit" data-r="fit">Find Your Fit</a><a href="#/about" data-r="about">About</a><a href="#/cart" data-r="cart">Cart &amp; Contact<span class="cnt" id="cnt">0</span></a>
+</div></div></nav>
+<main id="app"></main>
+<div id="mod" onclick="if(event.target===this)closeM()"></div>
+<div id="toast" role="status"></div>
+
+<script>
+/* ================= PRODUCT DATA — edit products here ================= */
+const P=[
+{id:'AQ-101',name:'Voltage',price:1999,coll:'EDGE',shape:'Angular',colour:'Black',style:'Futuristic',faces:['Round','Oval','Heart'],size:'Medium',desc:'Sharp, shield-like angles with a dark wraparound lens look. Built to turn heads.',n:1,pop:92},
+{id:'AQ-102',name:'Razor',price:2299,coll:'EDGE',shape:'Geometric',colour:'Silver',style:'Bold',faces:['Round','Oval'],size:'Oversized',desc:'Hexagonal lenses in a chrome-toned frame. Loud shape, light attitude.',n:0,pop:78},
+{id:'AQ-103',name:'Nova',price:1799,coll:'EDGE',shape:'Rectangle',colour:'Black',style:'Bold',faces:['Round','Heart','Oval','Diamond'],size:'Medium',desc:'Slim rectangle with a hard edge. The everyday frame with a bite.',n:0,pop:88},
+{id:'AQ-104',name:'Halo',price:1499,coll:'TINT',shape:'Round',colour:'Colourful',style:'Retro',faces:['Square','Diamond','Oblong'],size:'Small',desc:'Tiny round lenses in candy tones, straight out of a 2002 music video.',n:0,pop:70},
+{id:'AQ-105',name:'Prism',price:1699,coll:'TINT',shape:'Cat-eye',colour:'Burgundy',style:'Bold',faces:['Oval','Heart','Diamond'],size:'Medium',desc:'Lifted corners and deep wine acetate-look frames for a statement face.',n:1,pop:84},
+{id:'AQ-106',name:'Glaze',price:1599,coll:'TINT',shape:'Oval',colour:'Transparent',style:'Casual',faces:['Square','Diamond','Heart'],size:'Medium',desc:'Clear frames, soft ovals, easy to wear with everything.',n:0,pop:74},
+{id:'AQ-107',name:'Stardust',price:2199,coll:'TINT',shape:'Star',colour:'Colourful',style:'Futuristic',faces:['Oval','Round','Oblong'],size:'Oversized',desc:'Star-shaped lenses for the main character. Pure Y2K fantasy.',n:1,pop:95},
+{id:'AQ-108',name:'Axis',price:2499,coll:'FORM',shape:'Aviator',colour:'Silver',style:'Minimal',faces:['Square','Heart','Oval'],size:'Medium',desc:'A clean metallic aviator with sculpted, slim lines.',n:0,pop:81},
+{id:'AQ-109',name:'Orbit',price:2799,coll:'FORM',shape:'Round',colour:'Silver',style:'Minimal',faces:['Square','Oblong','Diamond'],size:'Small',desc:'Fine metal circles. Minimal, precise, slightly otherworldly.',n:1,pop:76},
+{id:'AQ-110',name:'Mono',price:2299,coll:'FORM',shape:'Rectangle',colour:'Brown',style:'Minimal',faces:['Round','Oval','Diamond'],size:'Medium',desc:'Warm tortoise-toned rectangles with a sculpted bridge.',n:0,pop:68},
+{id:'AQ-111',name:'Ember',price:1899,coll:'FORM',shape:'Cat-eye',colour:'Burgundy',style:'Retro',faces:['Oval','Heart','Diamond'],size:'Small',desc:'A vintage-leaning cat-eye with a slim, compact fit.',n:0,pop:72},
+{id:'AQ-112',name:'Drift',price:1399,coll:'TINT',shape:'Square',colour:'Brown',style:'Casual',faces:['Round','Oval','Heart'],size:'Medium',desc:'Softly squared frames for weekends, travel and everything between.',n:0,pop:80}
+];
+const CM={Black:['#0d0d0d','#2b2f45'],Silver:['#8f95a8','#4a5470'],Brown:['#6b4a32','#3b2a1e'],Transparent:['#7fa6bf','#7a8a99'],Burgundy:['#7a1d3c','#3a1020'],Colourful:['#ff5fa8','#6b5bff']};
+const BG={EDGE:'#c9ccd8',TINT:'#ffd1e8',FORM:'#e8e4da'};
+const FEAT={soft:['Angular','Square','Rectangle','Geometric'],angular:['Round','Oval','Aviator','Cat-eye','Star'],broad:['Round','Oval','Aviator','Cat-eye'],narrow:['Cat-eye','Geometric','Square','Rectangle'],cheek:['Oval','Rectangle','Aviator','Cat-eye','Star']};
+const FL={soft:'soft jawline',angular:'defined jawline',broad:'broad forehead',narrow:'narrow forehead',cheek:'prominent cheekbones'};
+
+/* ================= logo (embedded) ================= */
